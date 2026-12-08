@@ -72,9 +72,7 @@
     .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
-    .dot.pulse { animation: pulse 2.4s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-    @media (prefers-reduced-motion: reduce) { .dot.pulse { animation: none; } html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     .lang {
       display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px;
@@ -180,8 +178,6 @@
     .donate p { max-width: 520px; color: var(--grey); }
     .btn.coffee { border-color: var(--white); min-height: 52px; padding: 0 28px; font-size: 14px; }
     .btn.coffee:hover { background: var(--white); color: var(--black); }
-    .btn.coffee .dot { transition: transform .2s; }
-    .btn.coffee:hover .dot { transform: scale(1.4); }
 
     /* ---------- Footer ---------- */
     footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--grey-dim); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; }
@@ -199,7 +195,7 @@
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Nothing Fan-Made Ecosystem">
         <span class="dm" data-dm="NFME" data-size="2.6"></span>
-        <span class="dot pulse" aria-hidden="true"></span>
+        <span class="dot" aria-hidden="true"></span>
       </a>
       <div class="lang" role="group" aria-label="Language / Sprache">
         <button type="button" data-lang="de" aria-pressed="false">DE</button>
@@ -425,7 +421,7 @@
     <section id="support" aria-labelledby="support-title">
       <div class="wrap">
         <div class="donate">
-          <span class="dot pulse" aria-hidden="true"></span>
+          <span class="dot" aria-hidden="true"></span>
           <h2 id="support-title"><span class="sr-only" data-i18n="support.title">Support</span><span class="dm" data-dm-i18n="support.dm" data-size="4" data-accent="last" aria-hidden="true"></span></h2>
           <p data-i18n="support.text">All projects are free and open source – built in my spare time. If they're useful to you, a coffee keeps development going.</p>
           <a class="btn coffee" href="https://buymeacoffee.com/3rr0r303YT" target="_blank" rel="noopener noreferrer">
