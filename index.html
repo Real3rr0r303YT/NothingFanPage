@@ -12,7 +12,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nothing Fan-Made Ecosystem</title>
-  <meta name="description" content="Privacy-first, open-source apps in Nothing OS style: NothingCall, NothingNotes, NothingPacker, NothingClock, Calculator, NothingCalendar, NothingBattery and NothingCamera. 100% offline, GPLv3.">
+  <meta name="description" content="Privacy-first, open-source apps in Nothing OS style: NothingCall, NothingNotes, NothingPacker, NothingClock, Calculator, NothingCalendar, NothingBattery, NothingCamera, NothingIsland and NothingStore. Privacy-first, GPLv3.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23DA291C'/%3E%3C/svg%3E">
@@ -187,9 +187,49 @@
 
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     noscript .fallback { font-family: var(--mono); letter-spacing: .1em; }
+
+    /* NothingIsland live demo */
+    .island { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 60;
+      width: 120px; height: 36px; border-radius: 22px; background: #000; border: 1px solid rgba(255,255,255,.18);
+      color: var(--white); font-family: var(--mono); overflow: hidden; cursor: pointer; padding: 0;
+      transition: width .45s cubic-bezier(.3,1.4,.5,1), height .45s cubic-bezier(.3,1.4,.5,1), border-radius .45s; }
+    .island:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    .island .face { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+      opacity: 0; transition: opacity .25s; pointer-events: none; text-align: left; }
+    .island[data-mode="music"] .f-music, .island[data-mode="alert"] .f-alert, .island[data-mode="volume"] .f-volume,
+    .island[data-mode="player"] .f-player { opacity: 1; transition-delay: .2s; }
+    .island[data-mode="music"] { width: 200px; }
+    .island[data-mode="volume"] { width: 280px; }
+    .island[data-mode="alert"] { width: min(380px, 92vw); height: 68px; border-radius: 34px; }
+    .island[data-mode="player"] { width: min(380px, 92vw); height: 140px; border-radius: 30px; }
+    .island .rd { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex: none; animation: ipulse 1.6s ease-in-out infinite; }
+    .island .bars { margin-left: auto; display: flex; gap: 3px; align-items: center; height: 18px; }
+    .island .bars i { width: 3px; background: #fff; border-radius: 2px; animation: ibar 0.9s ease-in-out infinite; }
+    .island .bars i:nth-child(2) { animation-delay: .15s } .island .bars i:nth-child(3) { animation-delay: .3s } .island .bars i:nth-child(4) { animation-delay: .45s }
+    .island .lines { display: flex; flex-direction: column; min-width: 0; font-size: 12px; line-height: 1.35; }
+    .island .lines b { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .island .lines small { color: var(--grey); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .island .dots { margin-left: auto; display: flex; gap: 4px; }
+    .island .dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.25); }
+    .island .dots i.on { background: #fff; }
+    .island .f-player { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; padding: 0 22px; }
+    .island .track { height: 2px; background: rgba(255,255,255,.25); border-radius: 2px; }
+    .island .track span { display: block; height: 100%; width: 38%; background: #fff; border-radius: 2px; }
+    .island .ctl { display: flex; justify-content: center; gap: 34px; font-size: 18px; }
+    @keyframes ipulse { 50% { transform: scale(.7); opacity: .6 } }
+    @keyframes ibar { 0%,100% { height: 5px } 50% { height: 18px } }
+    @media (prefers-reduced-motion: reduce) { .island, .island .face { transition: none } .island .rd, .island .bars i { animation: none; height: 10px } }
   </style>
 </head>
 <body>
+  <!-- NothingIsland live demo: click to expand the player -->
+  <button class="island" id="island" data-mode="idle" aria-label="NothingIsland demo – click to open the player">
+    <span class="face f-music" aria-hidden="true"><span class="rd"></span><span class="lines"><b>Now playing</b></span><span class="bars"><i></i><i></i><i></i><i></i></span></span>
+    <span class="face f-alert" aria-hidden="true"><span class="rd"></span><span class="lines"><small>NothingStore</small><b data-i18n="island.demo.title">10 apps ready to download</b><span data-i18n="island.demo.text">Tap a Download button below</span></span></span>
+    <span class="face f-volume" aria-hidden="true"><span class="rd"></span><span class="lines"><b>VOL</b></span><span class="dots" id="island-dots"></span></span>
+    <span class="face f-player" aria-hidden="true"><span class="lines"><b>Nothing ecosystem</b><span>3rr0r303YT</span></span><span class="track"><span></span></span><span class="ctl"><span>⏮</span><span>⏯</span><span>⏭</span></span></span>
+  </button>
+
 
   <header class="topbar">
     <div class="wrap">
@@ -250,7 +290,7 @@
           <article class="principle">
             <span class="dm" data-dm="100%" data-size="5" aria-hidden="true"></span>
             <h3 data-i18n="p2.title">Offline & minimal permissions</h3>
-            <p data-i18n="p2.text">Apps only request what they truly need. NothingNotes, NothingPacker, NothingCalendar, NothingBattery and NothingCamera don't even have internet access.</p>
+            <p data-i18n="p2.text">Apps only request what they truly need. NothingNotes, NothingPacker, NothingCalendar, NothingBattery, NothingCamera and NothingIsland don't even have internet access.</p>
           </article>
           <article class="principle">
             <span class="dm" data-dm="GPLV3" data-size="5" aria-hidden="true"></span>
@@ -266,7 +306,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="projects-title"><span class="sr-only" data-i18n="projects.title">Projects</span><span class="dm" data-dm-i18n="projects.dm" data-size="4" data-accent="last" aria-hidden="true"></span></h2>
-          <span class="label" data-i18n="projects.kicker">08 apps · one design language</span>
+          <span class="label" data-i18n="projects.kicker">10 apps · one design language</span>
         </div>
 
         <div class="cards">
@@ -461,6 +501,54 @@
             </div>
             <a class="release-link" href="https://github.com/Real3rr0r303YT/NothingCamera" target="_blank" rel="noopener noreferrer">github.com/Real3rr0r303YT/NothingCamera</a>
           </article>
+
+          <!-- NothingIsland -->
+          <article class="card" aria-labelledby="island-title">
+            <div class="card-top"><span class="card-index">09</span><span class="dot" aria-hidden="true"></span></div>
+            <h3 id="island-title"><span class="sr-only">NothingIsland</span><span class="dm" data-dm="NOTHINGISLAND" data-size="3.2" aria-hidden="true"></span></h3>
+            <p class="tagline" data-i18n="island.tagline">A live island around your camera, in Nothing style.</p>
+            <ul>
+              <li data-i18n="island.f1">Music player with progress and ⏮ ⏯ ⏭</li>
+              <li data-i18n="island.f2">Notifications, volume and charging morph into the pill</li>
+              <li data-i18n="island.f3">No internet access – fits any punch-hole camera</li>
+            </ul>
+            <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Overlay</span><span class="chip">GPLv3</span></div>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/Real3rr0r303YT/NothingIsland/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download NothingIsland (GitHub Releases)">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg>
+                <span data-i18n="btn.download">Download</span>
+              </a>
+              <a class="btn" href="https://github.com/Real3rr0r303YT/NothingIsland" target="_blank" rel="noopener noreferrer" aria-label="NothingIsland – GitHub repository">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                <span data-i18n="btn.github">GitHub</span>
+              </a>
+            </div>
+            <a class="release-link" href="https://github.com/Real3rr0r303YT/NothingIsland" target="_blank" rel="noopener noreferrer">github.com/Real3rr0r303YT/NothingIsland</a>
+          </article>
+
+          <!-- NothingStore -->
+          <article class="card" aria-labelledby="store-title">
+            <div class="card-top"><span class="card-index">10</span><span class="dot" aria-hidden="true"></span></div>
+            <h3 id="store-title"><span class="sr-only">NothingStore</span><span class="dm" data-dm="NOTHINGSTORE" data-size="3.2" aria-hidden="true"></span></h3>
+            <p class="tagline" data-i18n="store.tagline">All my apps in one place – one download button each.</p>
+            <ul>
+              <li data-i18n="store.f1">Latest APK straight from GitHub Releases</li>
+              <li data-i18n="store.f2">Picks the right build and opens the installer</li>
+              <li data-i18n="store.f3">No account, no tracking, no Google libraries</li>
+            </ul>
+            <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Downloads</span><span class="chip">GPLv3</span></div>
+            <div class="actions">
+              <a class="btn primary" href="https://github.com/Real3rr0r303YT/NothingStore/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download NothingStore (GitHub Releases)">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"/></svg>
+                <span data-i18n="btn.download">Download</span>
+              </a>
+              <a class="btn" href="https://github.com/Real3rr0r303YT/NothingStore" target="_blank" rel="noopener noreferrer" aria-label="NothingStore – GitHub repository">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                <span data-i18n="btn.github">GitHub</span>
+              </a>
+            </div>
+            <a class="release-link" href="https://github.com/Real3rr0r303YT/NothingStore" target="_blank" rel="noopener noreferrer">github.com/Real3rr0r303YT/NothingStore</a>
+          </article>
         </div>
       </div>
     </section>
@@ -505,12 +593,12 @@
         "p1.title": "Trackers & analytics",
         "p1.text": "No telemetry, no ads, no accounts. Your data stays yours – on your device.",
         "p2.title": "Offline & minimal permissions",
-        "p2.text": "Apps only request what they truly need. NothingNotes, NothingPacker, NothingCalendar, NothingBattery and NothingCamera don't even have internet access.",
+        "p2.text": "Apps only request what they truly need. NothingNotes, NothingPacker, NothingCalendar, NothingBattery, NothingCamera and NothingIsland don't even have internet access.",
         "p3.title": "Free & open source",
         "p3.text": "Every line of code is public and licensed under the GNU GPL v3 – audit it, fork it, improve it.",
         "projects.title": "Projects",
         "projects.dm": "PROJECTS",
-        "projects.kicker": "08 apps · one design language",
+        "projects.kicker": "10 apps · one design language",
         "call.tagline": "The privacy-friendly dialer app.",
         "call.f1": "Calls, contacts & call log – without cloud sync",
         "call.f2": "No ads, no trackers, no caller-ID data sharing",
@@ -543,6 +631,16 @@
         "camera.f1": "Photo, video, night & portrait – zoom up to 40×",
         "camera.f2": "Up to 4K video, timer with dot-matrix countdown",
         "camera.f3": "Works as the system camera – no internet access at all",
+        "island.tagline": "A live island around your camera, in Nothing style.",
+        "island.f1": "Music player with progress and ⏮ ⏯ ⏭",
+        "island.f2": "Notifications, volume and charging morph into the pill",
+        "island.f3": "No internet access – fits any punch-hole camera",
+        "island.demo.title": "10 apps ready to download",
+        "island.demo.text": "Tap a Download button below",
+        "store.tagline": "All my apps in one place – one download button each.",
+        "store.f1": "Latest APK straight from GitHub Releases",
+        "store.f2": "Picks the right build and opens the installer",
+        "store.f3": "No account, no tracking, no Google libraries",
         "btn.github": "GitHub",
         "btn.download": "Download",
         "support.title": "Support",
@@ -562,12 +660,12 @@
         "p1.title": "Tracker & Analytics",
         "p1.text": "Keine Telemetrie, keine Werbung, keine Konten. Deine Daten bleiben deine – auf deinem Gerät.",
         "p2.title": "Offline & minimale Berechtigungen",
-        "p2.text": "Die Apps fordern nur an, was sie wirklich brauchen. NothingNotes, NothingPacker, NothingCalendar, NothingBattery und NothingCamera haben nicht einmal Internetzugriff.",
+        "p2.text": "Die Apps fordern nur an, was sie wirklich brauchen. NothingNotes, NothingPacker, NothingCalendar, NothingBattery, NothingCamera und NothingIsland haben nicht einmal Internetzugriff.",
         "p3.title": "Frei & Open Source",
         "p3.text": "Jede Codezeile ist öffentlich und steht unter der GNU GPL v3 – prüfen, forken, verbessern.",
         "projects.title": "Projekte",
         "projects.dm": "PROJEKTE",
-        "projects.kicker": "08 Apps · eine Designsprache",
+        "projects.kicker": "10 Apps · eine Designsprache",
         "call.tagline": "Die datenschutzfreundliche Telefon-App.",
         "call.f1": "Anrufe, Kontakte & Anrufliste – ohne Cloud-Sync",
         "call.f2": "Keine Werbung, keine Tracker, keine Weitergabe von Anruferdaten",
@@ -600,6 +698,16 @@
         "camera.f1": "Foto, Video, Nacht & Porträt – Zoom bis 40×",
         "camera.f2": "Video bis 4K, Timer mit Dot-Matrix-Countdown",
         "camera.f3": "Funktioniert als System-Kamera – ganz ohne Internetzugriff",
+        "island.tagline": "Eine lebendige Insel um deine Kamera, im Nothing-Stil.",
+        "island.f1": "Musikplayer mit Fortschritt und ⏮ ⏯ ⏭",
+        "island.f2": "Benachrichtigungen, Lautstärke und Laden morphen in die Pille",
+        "island.f3": "Kein Internetzugriff – passt auf jede Punch-Hole-Kamera",
+        "island.demo.title": "10 Apps bereit zum Download",
+        "island.demo.text": "Tippe unten auf einen Download-Button",
+        "store.tagline": "Alle meine Apps an einem Ort – je ein Download-Button.",
+        "store.f1": "Neueste APK direkt aus den GitHub Releases",
+        "store.f2": "Wählt den richtigen Build und öffnet den Installer",
+        "store.f3": "Kein Konto, kein Tracking, keine Google-Bibliotheken",
         "btn.github": "GitHub",
         "btn.download": "Herunterladen",
         "support.title": "Unterstützen",
@@ -740,6 +848,24 @@
     });
     applyLang(detectLang());
   })();
+  </script>
+
+  <script>
+    // NothingIsland demo: cycles idle → music → notification → volume; click opens the player.
+    (function () {
+      var el = document.getElementById('island'); if (!el) return;
+      var dots = document.getElementById('island-dots');
+      for (var i = 0; i < 16; i++) { var d = document.createElement('i'); if (i < 11) d.className = 'on'; dots.appendChild(d); }
+      var steps = ['idle', 'music', 'alert', 'music', 'volume', 'music'], n = 0, timer = null;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function next() { el.dataset.mode = steps[n = (n + 1) % steps.length]; timer = setTimeout(next, el.dataset.mode === 'alert' ? 4200 : 2600); }
+      if (!calm) timer = setTimeout(next, 1500);
+      el.addEventListener('click', function () {
+        clearTimeout(timer);
+        if (el.dataset.mode === 'player') { el.dataset.mode = 'music'; if (!calm) timer = setTimeout(next, 2600); }
+        else el.dataset.mode = 'player';
+      });
+    })();
   </script>
 </body>
 </html>
