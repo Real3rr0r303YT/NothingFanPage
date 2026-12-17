@@ -162,6 +162,8 @@
     .card ul { list-style: none; margin: 18px 0 0; display: grid; gap: 8px; }
     .card li { color: var(--grey); font-size: 14px; display: flex; gap: 12px; }
     .card li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--grey-dim); margin-top: 9px; flex: none; }
+    .card li.new { color: var(--white); }
+    .card li.new::before { background: var(--red); }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
     .chip { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
     .card .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 28px; }
@@ -319,6 +321,7 @@
               <li data-i18n="call.f1">Calls, contacts & call log – without cloud sync</li>
               <li data-i18n="call.f2">No ads, no trackers, no caller-ID data sharing</li>
               <li data-i18n="call.f3">OLED black UI with dot-matrix dial pad</li>
+              <li class="new" data-i18n="call.f4">Next update: block unwanted numbers</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -343,6 +346,7 @@
               <li data-i18n="notes.f1">Markdown editor with to-do lists</li>
               <li data-i18n="notes.f2">Optional AES-256 via Android Keystore</li>
               <li data-i18n="notes.f3">No INTERNET permission – technically offline</li>
+              <li class="new" data-i18n="notes.f4">Next update: export all notes as a Markdown ZIP</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -367,6 +371,7 @@
               <li data-i18n="packer.f1">Reads manifests, Info.plist, permissions & components</li>
               <li data-i18n="packer.f2">Extracts assets & re-packages the app structure</li>
               <li data-i18n="packer.f3">No permissions – processed 100% on your phone</li>
+              <li class="new" data-i18n="packer.f4">Next update: sensitive permissions listed first and flagged</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -391,6 +396,7 @@
               <li data-i18n="clock.f1">Exact alarms via AlarmManager</li>
               <li data-i18n="clock.f2">Foreground service keeps timers &amp; stopwatch running reliably</li>
               <li data-i18n="clock.f3">OLED black UI with red accents</li>
+              <li class="new" data-i18n="clock.f4">Next update: skip the next alarm with one tap</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -415,6 +421,7 @@
               <li data-i18n="calc.f1">Fast arithmetic – no distractions</li>
               <li data-i18n="calc.f2">Zero bloat – no ads, no trackers</li>
               <li data-i18n="calc.f3">100% offline – no internet access needed</li>
+              <li class="new" data-i18n="calc.f4">Next update: scientific row with √, x², xʸ and π</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -439,6 +446,7 @@
               <li data-i18n="calendar.f1">Month, day & agenda views with a live red “now” line</li>
               <li data-i18n="calendar.f2">Dot-matrix headers & haptic feedback everywhere</li>
               <li data-i18n="calendar.f3">Events stay on your device – no account, no INTERNET permission</li>
+              <li class="new" data-i18n="calendar.f4">Next update: import .ics calendar files</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -463,6 +471,7 @@
               <li data-i18n="battery.f1">Live level, health, temperature, current and power</li>
               <li data-i18n="battery.f2">Charge-limit warning at 80 or 85 % with a dot-ring gauge</li>
               <li data-i18n="battery.f3">Home screen widget – no INTERNET permission</li>
+              <li class="new" data-i18n="battery.f4">Next update: overheating warning while charging</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Widget</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -538,6 +547,7 @@
               <li data-i18n="store.f1">Shows installed version, one tap to update all</li>
               <li data-i18n="store.f2">Checks for updates automatically twice a day</li>
               <li data-i18n="store.f3">No account, no tracking, no Google libraries</li>
+              <li class="new" data-i18n="store.f4">Next update: release notes shown before every update</li>
             </ul>
             <div class="chips"><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Downloads</span><span class="chip">GPLv3</span></div>
             <div class="actions">
@@ -606,30 +616,37 @@
         "call.f1": "Calls, contacts & call log – without cloud sync",
         "call.f2": "No ads, no trackers, no caller-ID data sharing",
         "call.f3": "OLED black UI with dot-matrix dial pad",
+        "call.f4": "Next update: block unwanted numbers",
         "notes.tagline": "The minimalist notes app with Markdown & local encryption.",
         "notes.f1": "Markdown editor with to-do lists",
         "notes.f2": "Optional AES-256 via Android Keystore",
         "notes.f3": "No INTERNET permission – technically offline",
+        "notes.f4": "Next update: export all notes as a Markdown ZIP",
         "packer.tagline": "The Android tool for analysing, extracting and re-packaging APK ⇄ IPA files.",
         "packer.f1": "Reads manifests, Info.plist, permissions & components",
         "packer.f2": "Extracts assets & re-packages the app structure",
         "packer.f3": "No permissions – processed 100% on your phone",
+        "packer.f4": "Next update: sensitive permissions listed first and flagged",
         "clock.tagline": "Precise alarm, timer & stopwatch app in dot-matrix style.",
         "clock.f1": "Exact alarms via AlarmManager",
         "clock.f2": "Foreground service keeps timers & stopwatch running reliably",
         "clock.f3": "OLED black UI with red accents",
+        "clock.f4": "Next update: skip the next alarm with one tap",
         "calc.tagline": "The minimalist calculator built for the Nothing ecosystem.",
         "calc.f1": "Fast arithmetic – no distractions",
         "calc.f2": "Zero bloat – no ads, no trackers",
         "calc.f3": "100% offline – no internet access needed",
+        "calc.f4": "Next update: scientific row with √, x², xʸ and π",
         "calendar.tagline": "The minimalist calendar Nothing OS never shipped.",
         "calendar.f1": "Month, day & agenda views with a live red “now” line",
         "calendar.f2": "Dot-matrix headers & haptic feedback everywhere",
         "calendar.f3": "Events stay on your device – no account, no INTERNET permission",
+        "calendar.f4": "Next update: import .ics calendar files",
         "battery.tagline": "The offline battery monitor in Nothing style.",
         "battery.f1": "Live level, health, temperature, current and power",
         "battery.f2": "Charge-limit warning at 80 or 85 % with a dot-ring gauge",
         "battery.f3": "Home screen widget – no INTERNET permission",
+        "battery.f4": "Next update: overheating warning while charging",
         "camera.tagline": "The private, offline camera in Nothing style.",
         "camera.f1": "Photo, video, night & portrait – zoom up to 40×",
         "camera.f2": "Up to 4K video, timer with dot-matrix countdown",
@@ -647,6 +664,7 @@
         "store.f1": "Shows installed version, one tap to update all",
         "store.f2": "Checks for updates automatically twice a day",
         "store.f3": "No account, no tracking, no Google libraries",
+        "store.f4": "Next update: release notes shown before every update",
         "btn.github": "GitHub",
         "btn.download": "Download",
         "support.title": "Support",
@@ -676,30 +694,37 @@
         "call.f1": "Anrufe, Kontakte & Anrufliste – ohne Cloud-Sync",
         "call.f2": "Keine Werbung, keine Tracker, keine Weitergabe von Anruferdaten",
         "call.f3": "Tiefschwarzes OLED-Design mit Dot-Matrix-Wähltastatur",
+        "call.f4": "Nächstes Update: unerwünschte Nummern blockieren",
         "notes.tagline": "Die minimalistische Notizen-App mit Markdown & lokaler Verschlüsselung.",
         "notes.f1": "Markdown-Editor mit To-do-Listen",
         "notes.f2": "Optional AES-256 über den Android Keystore",
         "notes.f3": "Keine INTERNET-Berechtigung – technisch offline",
+        "notes.f4": "Nächstes Update: alle Notizen als Markdown-ZIP exportieren",
         "packer.tagline": "Das Android-Tool zum Analysieren, Entpacken und Umpacken von APK ⇄ IPA.",
         "packer.f1": "Liest Manifest, Info.plist, Berechtigungen & Komponenten",
         "packer.f2": "Entpackt Assets & packt die App-Struktur um",
         "packer.f3": "Keine Berechtigungen – 100 % auf dem Smartphone verarbeitet",
+        "packer.f4": "Nächstes Update: sensible Berechtigungen zuerst und markiert",
         "clock.tagline": "Präzise Wecker-, Timer- & Stoppuhr-App im Dot-Matrix-Stil.",
         "clock.f1": "Exakte Alarme über den AlarmManager",
         "clock.f2": "Foreground-Service hält Timer & Stoppuhr zuverlässig am Laufen",
         "clock.f3": "Tiefschwarzes OLED-Design mit roten Akzenten",
+        "clock.f4": "Nächstes Update: nächsten Wecker mit einem Tipp überspringen",
         "calc.tagline": "Der minimalistische Taschenrechner für das Nothing-Ökosystem.",
         "calc.f1": "Schnelles Rechnen – ohne Ablenkung",
         "calc.f2": "Null Ballast – keine Werbung, keine Tracker",
         "calc.f3": "100 % offline – kein Internetzugriff nötig",
+        "calc.f4": "Nächstes Update: wissenschaftliche Reihe mit √, x², xʸ und π",
         "calendar.tagline": "Der minimalistische Kalender, den Nothing OS nie mitgeliefert hat.",
         "calendar.f1": "Monats-, Tages- & Agenda-Ansicht mit roter Live-„Jetzt“-Linie",
         "calendar.f2": "Dot-Matrix-Überschriften & Haptik überall",
         "calendar.f3": "Termine bleiben auf dem Gerät – kein Konto, keine INTERNET-Berechtigung",
+        "calendar.f4": "Nächstes Update: .ics-Kalenderdateien importieren",
         "battery.tagline": "Der Offline-Akkumonitor im Nothing-Stil.",
         "battery.f1": "Live-Ladestand, Zustand, Temperatur, Strom und Leistung",
         "battery.f2": "Ladelimit-Warnung bei 80 oder 85 % mit Dot-Ring-Anzeige",
         "battery.f3": "Homescreen-Widget – keine INTERNET-Berechtigung",
+        "battery.f4": "Nächstes Update: Überhitzungswarnung beim Laden",
         "camera.tagline": "Die private Offline-Kamera im Nothing-Stil.",
         "camera.f1": "Foto, Video, Nacht & Porträt – Zoom bis 40×",
         "camera.f2": "Video bis 4K, Timer mit Dot-Matrix-Countdown",
@@ -717,6 +742,7 @@
         "store.f1": "Zeigt die installierte Version, alles mit einem Tipp updaten",
         "store.f2": "Prüft zweimal täglich automatisch auf Updates",
         "store.f3": "Kein Konto, kein Tracking, keine Google-Bibliotheken",
+        "store.f4": "Nächstes Update: Änderungen vor jedem Update anzeigen",
         "btn.github": "GitHub",
         "btn.download": "Herunterladen",
         "support.title": "Unterstützen",
